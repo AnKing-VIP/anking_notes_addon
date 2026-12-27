@@ -13,7 +13,8 @@ permissions:
 jobs:
   create-release:
     name: Version ${{ github.event.inputs.version }}
-    runs-on: ubuntu-latest
+    # Newer Ubuntu images have no Python 3.8 build for setup-python.
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v4
